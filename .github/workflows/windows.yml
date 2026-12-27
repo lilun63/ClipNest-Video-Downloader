@@ -33,7 +33,7 @@ jobs:
           if ($env:EXPECTED_SHA256) {
             if ($env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid SHA-256' }
             $path = Join-Path $env:RUNNER_TEMP 'release.exe'
-            Invoke-WebRequest -Uri 'https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe' -OutFile $path
+            Invoke-WebRequest -Uri 'https://github.com/lilun63/ClipNest-Video-Downloader/releases/download/v1.3.0/ClipNest.exe' -OutFile $path
             if ((Get-FileHash -LiteralPath $path).Hash -ne $env:EXPECTED_SHA256) { throw 'Release hash mismatch' }
             .\tests\first-run.ps1 -Application $path
             .\Build.ps1 -Media -Pack

@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/lilun63/ClipNest/v1.3.0/assets/icons/app.png" width="44" align="middle" alt="">
+  <img src="https://raw.githubusercontent.com/lilun63/ClipNest-Video-Downloader/v1.3.0/assets/icons/app.png" width="44" align="middle" alt="">
   ClipNest
 </h1>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe"><img src="https://img.shields.io/badge/Download_for_Windows_x64-v1.3.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="Download ClipNest v1.3.0 for Windows x64 (EXE)"></a>
+  <a href="https://github.com/lilun63/ClipNest-Video-Downloader/releases/download/v1.3.0/ClipNest.exe"><img src="https://img.shields.io/badge/Download_for_Windows_x64-v1.3.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="Download ClipNest v1.3.0 for Windows x64 (EXE)"></a>
 </p>
 
 <p align="center">
@@ -25,15 +25,15 @@
 
 ## Quick start
 
-Windows 10 or 11 (x64) · .NET Framework 4.8 or later · [Release notes](https://github.com/lilun63/ClipNest/releases/tag/v1.3.0)
+Windows 10 or 11 (x64) · .NET Framework 4.8 or later · [Release notes](https://github.com/lilun63/ClipNest-Video-Downloader/releases/tag/v1.3.0)
 
-1. [Download ClipNest.exe](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe) and double-click it.
+1. [Download ClipNest.exe](https://github.com/lilun63/ClipNest-Video-Downloader/releases/download/v1.3.0/ClipNest.exe) and double-click it.
 2. Paste a link to a public YouTube video, a Short or a video from another supported site.
 3. Choose **MP4 video** or **MKV video** and press **Enter**. ClipNest saves the best available quality to `Downloads\ClipNest` by default.
 
 **On first launch**, ClipNest automatically downloads and verifies about 190 MB of components from GitHub. You can queue videos right away. Downloads start as soon as setup finishes. ClipNest reuses verified components on later runs. If the connection drops, select **Retry**.
 
-Switch to Traditional Chinese in the top right. The app is unsigned, so Windows may show a warning. [SHA-256 checksums](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/SHA256SUMS-1.3.0.txt)
+Switch to Traditional Chinese in the top right. The app is unsigned, so Windows may show a warning. [SHA-256 checksums](https://github.com/lilun63/ClipNest-Video-Downloader/releases/download/v1.3.0/SHA256SUMS-1.3.0.txt)
 
 ## Supported sites
 
@@ -59,4 +59,4 @@ Use individual video links. ClipNest skips playlists and live streams. Only down
 
 ---
 
-[Build and test](https://github.com/lilun63/ClipNest/blob/main/RELEASING.md) · [Changelog](CHANGELOG.md) · [Credits](THIRD-PARTY.md) · [@lilun63](https://github.com/lilun63)
+[Build and test](https://github.com/lilun63/ClipNest-Video-Downloader/blob/main/RELEASING.md) · [Changelog](CHANGELOG.md) · [Credits](THIRD-PARTY.md) · [@lilun63](https://github.com/lilun63)

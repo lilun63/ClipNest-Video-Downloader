@@ -1,6 +1,6 @@
 # Build and release ClipNest
 
-For users, [download ClipNest.exe](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe). The steps below are for maintainers.
+For users, [download ClipNest.exe](https://github.com/lilun63/ClipNest-Video-Downloader/releases/download/v1.3.0/ClipNest.exe). The steps below are for maintainers.
 
 ## Build on Windows x64
 
