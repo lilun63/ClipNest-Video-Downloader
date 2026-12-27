@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/lilun63/ClipNest/v1.2.0/assets/icons/app.png" width="44" align="middle" alt="">
+  <img src="https://raw.githubusercontent.com/lilun63/ClipNest/v1.3.0/assets/icons/app.png" width="44" align="middle" alt="">
   ClipNest
 </h1>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lilun63/ClipNest/releases/download/v1.2.0/ClipNest-1.2.0-lite.zip"><img src="https://img.shields.io/badge/Download_for_Windows_x64-v1.2.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="Download ClipNest v1.2.0 for Windows x64 (ZIP)"></a>
+  <a href="https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe"><img src="https://img.shields.io/badge/Download_for_Windows_x64-v1.3.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="Download ClipNest v1.3.0 for Windows x64 (EXE)"></a>
 </p>
 
 <p align="center">
@@ -25,22 +25,15 @@
 
 ## Quick start
 
-Windows 10 or 11 (x64) · .NET Framework 4.8 or later · [Release notes](https://github.com/lilun63/ClipNest/releases/tag/v1.2.0)
+Windows 10 or 11 (x64) · .NET Framework 4.8 or later · [Release notes](https://github.com/lilun63/ClipNest/releases/tag/v1.3.0)
 
-1. [Download the ZIP](https://github.com/lilun63/ClipNest/releases/download/v1.2.0/ClipNest-1.2.0-lite.zip) and extract it. Open PowerShell in the folder containing `ClipNest.exe`.
-2. Run this once to download and verify the required tools (about 190 MB).
+1. [Download ClipNest.exe](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe) and double-click it.
+2. Paste a link to a public YouTube video, a Short or a video from another supported site.
+3. Choose **MP4 video** or **MKV video** and press **Enter**. ClipNest saves the best available quality to `Downloads\ClipNest` by default.
 
-   ```powershell
-   .\Get-Tools.ps1
-   ```
+**On first launch**, ClipNest automatically downloads and verifies about 190 MB of components from GitHub. You can queue videos right away. Downloads start as soon as setup finishes. ClipNest reuses verified components on later runs. If the connection drops, select **Retry**.
 
-3. Open `ClipNest.exe` and paste a public YouTube video or Shorts link. Choose **MP4 video** or **MKV video** and press **Enter**.
-
-Leave **Quality** on **Best available** or set a limit such as **1080p**. Available resolutions vary by video. Files go to `Downloads\ClipNest` unless you select **Change**.
-
-Switch from English to Traditional Chinese in the top right.
-
-The app and setup script are unsigned. [SHA-256 checksums](https://github.com/lilun63/ClipNest/releases/download/v1.2.0/SHA256SUMS-public.txt).
+Switch to Traditional Chinese in the top right. The app is unsigned, so Windows may show a warning. [SHA-256 checksums](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/SHA256SUMS-1.3.0.txt)
 
 ## Supported sites
 

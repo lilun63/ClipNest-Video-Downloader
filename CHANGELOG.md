@@ -1,5 +1,14 @@
 # Changelog · 變更紀錄
 
+## 1.3.0 · 2026-12-27
+
+- Download and run one Windows x64 executable. No extraction or manual setup script is required.
+- First launch fetches pinned yt-dlp, Deno, FFmpeg and FFprobe releases over HTTPS. ClipNest verifies SHA-256 digests and repairs missing or damaged tools.
+- Queue videos during setup. Cancel or retry without losing queued links. Completed components are reused.
+- Windows CI tests the standalone app on a clean runner and processes synthetic media with the tools it installs.
+- 從 GitHub 下載單一 ClipNest.exe 後直接開啟，免解壓縮、免手動執行腳本。
+- 首次啟動自動下載並驗證元件。準備期間就能加入影片，取消或重試會保留佇列，之後只需補齊遺失或損壞的元件。
+
 ## 1.2.0 · 2026-12-27
 
 - ClipNest starts in English. Switch to Traditional Chinese without changing subtitle settings or interrupting the queue.

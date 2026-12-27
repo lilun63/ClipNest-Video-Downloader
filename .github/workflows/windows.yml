@@ -2,8 +2,14 @@ name: Windows build and media tests
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release_sha256:
+        description: Optional SHA-256 of the published ClipNest.exe to test
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -19,13 +25,24 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - name: Fetch and verify the toolchain
-        run: .\Get-Tools.ps1
-      - name: Compile the app and test local media
-        run: .\Build.ps1 -Media -Pack
+      - name: Test single EXE startup and run the media suite
+        env:
+          CLIPNEST_RUNNER: ${{ runner.environment }}
+          EXPECTED_SHA256: ${{ inputs.release_sha256 }}
+        run: |
+          if ($env:EXPECTED_SHA256) {
+            if ($env:EXPECTED_SHA256 -notmatch '^[a-fA-F0-9]{64}$') { throw 'Invalid SHA-256' }
+            $path = Join-Path $env:RUNNER_TEMP 'release.exe'
+            Invoke-WebRequest -Uri 'https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe' -OutFile $path
+            if ((Get-FileHash -LiteralPath $path).Hash -ne $env:EXPECTED_SHA256) { throw 'Release hash mismatch' }
+            .\tests\first-run.ps1 -Application $path
+            .\Build.ps1 -Media -Pack
+          } else {
+            .\Build.ps1 -FirstRun -Media -Pack
+          }
       - name: Check release hashes
         run: |
-          foreach ($line in Get-Content .\dist\SHA256SUMS-1.2.0.txt) {
+          foreach ($line in Get-Content .\dist\SHA256SUMS-1.3.0.txt) {
             $hash, $file = $line -split '\s+', 2
             if ((Get-FileHash -LiteralPath (Join-Path dist $file)).Hash -ne $hash) { throw "Hash mismatch in $file" }
           }

@@ -148,6 +148,12 @@ namespace ClipNest {
             try {
                 string dir=Path.GetFullPath(args[0]);
                 Directory.CreateDirectory(dir);
+                string cache=Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"cache");
+                ToolSetup.Fetch fetch=null;
+                if(ToolSetup.Packages.All(p=>File.Exists(Path.Combine(cache,p.Cache))))
+                    fetch=(p,target,report,token)=>File.Copy(Path.Combine(cache,p.Cache),target,true);
+                ToolSetup.Ensure(Engine.Tools,p=>{},CancellationToken.None,fetch);
+                if(args.Length==1)SetupTests.Run(dir);
                 Unit(dir);
                 if(args.Length>1 && args[1].StartsWith("http://127.0.0.1:")) Media(dir,args[1]);
                 if(args.Length>1 && args[1]=="online") {

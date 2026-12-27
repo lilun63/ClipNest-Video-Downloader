@@ -21,6 +21,45 @@ namespace ClipNest {
             using(var stream=File.Create(file)) png.Save(stream);
         }
         static void Click(Button b) { b.RaiseEvent(new RoutedEventArgs(Button.ClickEvent)); }
+        static void WaitFor(Func<bool> success) {
+            var frame=new DispatcherFrame();
+            var timer=new DispatcherTimer{Interval=TimeSpan.FromMilliseconds(20)};
+            var limit=DateTime.UtcNow.AddSeconds(8);
+            timer.Tick+=delegate{if(success() || DateTime.UtcNow>limit)frame.Continue=false;};
+            timer.Start();Dispatcher.PushFrame(frame);timer.Stop();
+            if(!success())throw new TimeoutException("UI did not reach the expected setup state");
+        }
+        static void SetupFlow(string dir) {
+            var previous=SynchronizationContext.Current;
+            SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext(Dispatcher.CurrentDispatcher));
+            int launches=0,clients=0;
+            try {
+                var ui=new Client(true,(link,prefs,report,token)=>{
+                    Interlocked.Increment(ref clients);
+                    return new Outcome{MainFile="demo.mp4"};
+                },(report,token)=>{
+                    if(Interlocked.Increment(ref launches)>1)return;
+                    report(new ToolSetup.Progress(ToolSetup.Fetching,"FFmpeg + FFprobe",90800000,187375566));
+                    token.WaitHandle.WaitOne(15000);token.ThrowIfCancellationRequested();
+                });
+                ui.StartSetup();
+                ui.Get<TextBox>("Input").Text="https://youtu.be/jNQXAC9IVRw";
+                Click(ui.Get<Button>("Start"));
+                WaitFor(()=>ui.Get<TextBlock>("SetupAmount").Text.Contains("48%"));
+                Checks.Verify(clients==0 && ui.Get<TextBlock>("Count").Text=="1","queued during setup without early execution");
+                Snapshot(ui,Path.Combine(dir,"setup.png"),960,786);
+                ui.Get<ComboBox>("UiLanguage").SelectedIndex=1;
+                Snapshot(ui,Path.Combine(dir,"setup-zh.png"),824,640);
+                Checks.Verify(ui.Get<Button>("SetupAction").Content.ToString()=="取消","setup language and live progress");
+                Click(ui.Get<Button>("SetupAction"));
+                WaitFor(()=>ui.Get<Button>("SetupAction").Content.ToString()=="重試");
+                Checks.Verify(clients==0 && ui.Get<TextBlock>("SetupDetail").Text.Contains("暫停"),"pause preserves queue");
+                Click(ui.Get<Button>("SetupAction"));
+                WaitFor(()=>ui.Get<TextBlock>("Status").Text=="就緒");
+                Checks.Verify(launches==2 && clients==1 && ui.Get<Border>("Setup").Visibility==Visibility.Collapsed,"retry releases queue exactly once");
+                ui.Get<ComboBox>("UiLanguage").SelectedIndex=0;
+            } finally {SynchronizationContext.SetSynchronizationContext(previous);}
+        }
         static void CheckFlow() {
             var calls=new List<string>();
             var previous=SynchronizationContext.Current;
@@ -123,6 +162,7 @@ namespace ClipNest {
             Click(ui.Get<Button>("Clear"));
             Checks.Verify(ui.Get<StackPanel>("Rows").Children.Count==1 && ui.Get<TextBlock>("Count").Text=="1","clear keeps active");
             CheckFlow();
+            SetupFlow(dir);
         }
     }
 }

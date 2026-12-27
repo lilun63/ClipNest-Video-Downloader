@@ -8,7 +8,7 @@ from pathlib import Path
 from functools import partial
 
 root = Path(__file__).resolve().parents[1]
-tools = root / 'dist' / 'ClipNest-1.2.0' / 'tools'
+tools = root / 'build' / 'test-tools'
 
 def packets(path, stream):
     cmd = [tools/'ffprobe.exe', '-v','error','-select_streams',stream,

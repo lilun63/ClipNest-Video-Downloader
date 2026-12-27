@@ -18,20 +18,19 @@ using System.Windows.Shell;
 
 [assembly:AssemblyTitle("ClipNest")]
 [assembly:AssemblyProduct("ClipNest")]
-[assembly:AssemblyVersion("1.2.0.0")]
-[assembly:AssemblyFileVersion("1.2.0.0")]
+[assembly:System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
+[assembly:AssemblyVersion("1.3.0.0")]
+[assembly:AssemblyFileVersion("1.3.0.0")]
 
 namespace ClipNest {
     internal static class Program {
         [STAThread] public static void Main() {
             try {
-                // Use the Windows TLS defaults even when built using the in-box .NET 4 compiler.
-                ServicePointManager.SecurityProtocol=(SecurityProtocolType)0;
                 var app=new Application();
                 var client=new Client(false);
                 app.Run(client.Window);
             } catch(Exception e) {
-                MessageBox.Show(L.T("Could not start ClipNest. Extract all files before running the app.")+"\n\n"+e.GetBaseException().Message,"ClipNest",MessageBoxButton.OK,MessageBoxImage.Error);
+                MessageBox.Show(L.T("Could not start ClipNest.")+"\n\n"+e.GetBaseException().Message,"ClipNest",MessageBoxButton.OK,MessageBoxImage.Error);
             }
         }
     }
@@ -54,6 +53,11 @@ namespace ClipNest {
         readonly Download run;
         readonly bool previewMode;
         CancellationTokenSource current;
+        CancellationTokenSource setup;
+        bool toolsReady;
+        ToolSetup.Progress setupProgress;
+        string setupError;
+        readonly Action<Action<ToolSetup.Progress>,CancellationToken> prepare;
         bool closing;
         internal T Get<T>(string name) where T:class { return (T)Window.FindName(name); }
         Button Btn(string name){return Get<Button>(name);}
@@ -63,9 +67,11 @@ namespace ClipNest {
                 return XamlReader.Load(s);
         }
 
-        public Client(bool preview,Download downloader=null) {
+        public Client(bool preview,Download downloader=null,Action<Action<ToolSetup.Progress>,CancellationToken> installer=null) {
             run=downloader??Engine.Run;
             previewMode=preview;
+            toolsReady=preview && installer==null;
+            prepare=installer??((report,token)=>ToolSetup.Ensure(Engine.Tools,report,token));
             string old=config;
             string previous=Path.Combine(Path.GetDirectoryName(config),"settings-v1.1.json");
             config=Path.Combine(Path.GetDirectoryName(config),"settings-v1.2.json");
@@ -163,10 +169,55 @@ namespace ClipNest {
                 if(e.Key==Key.L && Keyboard.Modifiers==ModifierKeys.Control){input.Focus();input.SelectAll();e.Handled=true;}
                 if(e.Key==Key.Enter && input.IsKeyboardFocusWithin){ Submit();e.Handled=true; }
             };
-            Window.Loaded+=delegate{input.Focus();};
+            Btn("SetupAction").Click+=delegate {
+                if(setup==null)StartSetup();
+                else {Btn("SetupAction").IsEnabled=false;setup.Cancel();}
+            };
+            Window.Loaded+=delegate{input.Focus();if(!toolsReady)StartSetup();};
             Window.Closing+=OnClose;
             Refresh();
-            if(!preview && Engine.Missing()!=null) Warn("Missing tools. Run Get-Tools.ps1 to install them.");
+        }
+        internal async void StartSetup() {
+            if(setup!=null || closing || current!=null)return;
+            toolsReady=false;setupError=null;setupProgress=new ToolSetup.Progress(ToolSetup.Checking);
+            setup=new CancellationTokenSource();
+            var source=setup;
+            var token=source.Token;
+            Refresh();
+            try {
+                await Task.Run(()=>prepare(p=>Window.Dispatcher.BeginInvoke(new Action(delegate{
+                    if(setup!=source || token.IsCancellationRequested)return;
+                    setupProgress=p;RenderSetup();
+                })),token));
+                token.ThrowIfCancellationRequested();
+                toolsReady=true;
+            } catch(Exception e) {
+                setupError=token.IsCancellationRequested?"Setup paused. Retry to finish preparing ClipNest.":
+                    e is InvalidDataException?ToolSetup.Invalid:e is WebException?ToolSetup.NetworkError:
+                    e.Message==ToolSetup.Busy?ToolSetup.Busy:ToolSetup.StorageError;
+            } finally {
+                setup=null;source.Dispose();
+                Refresh();
+            }
+            if(closing)Window.Close();
+            else if(toolsReady)Pump();
+        }
+        void RenderSetup() {
+            bool visible=!toolsReady && setupProgress!=null;
+            Get<Border>("Setup").Visibility=visible?Visibility.Visible:Visibility.Collapsed;
+            if(!visible)return;
+            var p=setupProgress;
+            var bar=Get<ProgressBar>("SetupProgress");
+            bool active=setup!=null;
+            string percent=p.Total>0?(100*p.Bytes/p.Total)+"%":"";
+            Label("SetupTitle").Text=active?L.T(p.Operation)+(p.Name==""?"":"   ·   "+p.Name):L.T("Setup incomplete");
+            Label("SetupAmount").Text=p.Total==0?"":String.Format("{0:0.0} / {1:0.0} MB   ·   {2}",p.Bytes/1e6,p.Total/1e6,percent);
+            bar.Visibility=active?Visibility.Visible:Visibility.Collapsed;
+            bar.IsIndeterminate=active && p.Total==0;
+            bar.Value=p.Total==0?0:100.0*p.Bytes/p.Total;
+            Label("SetupDetail").Text=L.T(setupError??"You can paste links now. Downloads will start automatically when setup finishes.");
+            Btn("SetupAction").Content=L.T(active?"Cancel":"Retry");
+            Btn("SetupAction").IsEnabled=!active || !setup.IsCancellationRequested;
         }
         static string SingleLine(string s){return s.Replace('\n',' ').Replace('\r',' ').Replace('\t',' ').Trim();}
         void UpdateChrome() {
@@ -249,7 +300,7 @@ namespace ClipNest {
                 "Quality limits the video height. Videos and original audio are saved without re-encoding. MP3 uses lossy compression at 128 to 320 kbps.\n\n"+
                 "Choose a subtitle language to save separate SRT files, or select Subtitles only. Auto captions come from the site. ClipNest does not translate or read text embedded in video frames.\n\n"+
                 "Respect copyright and site terms. ClipNest does not read your browser sign-in data.";
-            MessageBox.Show(Window,"ClipNest   1.2.0   ·   Windows x64\n\n"+text,AppName,MessageBoxButton.OK,MessageBoxImage.Information);
+            MessageBox.Show(Window,"ClipNest   1.3.0   ·   Windows x64\n\n"+text,AppName,MessageBoxButton.OK,MessageBoxImage.Information);
         }
         void SetFolder() {
             var label=Label("Folder");
@@ -275,18 +326,17 @@ namespace ClipNest {
         void Refresh() {
             int total=queue.Count,active=queue.Count(v=>v.Item.Active),done=queue.Count(v=>v.Item.State==Phase.Done);
             Label("Count").Text=total.ToString();
-            Get<Grid>("Empty").Visibility=total==0?Visibility.Visible:Visibility.Collapsed;
+            Get<Grid>("Empty").Visibility=total==0 && toolsReady?Visibility.Visible:Visibility.Collapsed;
             Btn("Clear").Visibility=active==total?Visibility.Collapsed:Visibility.Visible;
             Label("Summary").Text=total==0?"":(active>0?String.Format(L.T("{0} active"),active)+"   ·   ":"")+String.Format(L.T("{0} completed"),done);
-            string missing=Engine.Missing();
-            Label("Status").Text=L.T(missing!=null?"Missing tools":closing?"Stopping downloads…":active==0?"Ready":"Downloading")+
-                (active>1&&!closing?"   ·   "+String.Format(L.T("{0} waiting"),active-1):"");
-            Get<Border>("Dot").Background=new SolidColorBrush(missing!=null?Color.FromRgb(227,93,105):active==0?Color.FromRgb(42,187,144):Color.FromRgb(112,77,223));
+            RenderSetup();
+            Label("Status").Text=L.T(closing?"Stopping downloads…":!toolsReady?(setupError==null?ToolSetup.Fetching:"Setup incomplete"):active==0?"Ready":"Downloading")+
+                (active>1&&!closing&&toolsReady?"   ·   "+String.Format(L.T("{0} waiting"),active-1):"");
+            Get<Border>("Dot").Background=new SolidColorBrush(setupError!=null?Color.FromRgb(227,93,105):active==0 && toolsReady?Color.FromRgb(42,187,144):Color.FromRgb(112,77,223));
         }
         void Submit() {
             if(closing)return;
             try {
-                if(Engine.Missing()!=null){Warn("Missing tools. Run Get-Tools.ps1 to install them.");return;}
                 var links=Link.Parse(input.Text);
                 int added=0;
                 foreach(var link in links) {
@@ -321,6 +371,8 @@ namespace ClipNest {
         void Remove(QueueRow row){rows.Children.Remove(row.Root);queue.Remove(row);Refresh();}
         async void Pump() {
             if(current!=null||closing)return;
+            if(!toolsReady)return;
+            if(!previewMode && Engine.Missing()!=null){StartSetup();return;}
             QueueRow row;
             while(!closing && (row=queue.FirstOrDefault(v=>v.Item.State==Phase.Waiting))!=null) {
                 var target=row;var item=target.Item;
@@ -359,6 +411,9 @@ namespace ClipNest {
             } catch(Exception){return "";}
         }
         void OnClose(object sender,CancelEventArgs e) {
+            if(setup!=null) {
+                e.Cancel=true;closing=true;Window.IsEnabled=false;Refresh();setup.Cancel();return;
+            }
             if(current!=null) {
                 e.Cancel=true;
                 if(closing)return;

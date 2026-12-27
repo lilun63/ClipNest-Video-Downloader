@@ -223,10 +223,25 @@
       </Grid>
       <Border Grid.Row="3" Margin="28,0" Style="{StaticResource Panel}">
         <Grid>
-          <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5,7,5,7" x:Name="Scroll">
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+          <Border x:Name="Setup" Visibility="Collapsed" Background="#F4F1FF" CornerRadius="11" Margin="14,12,14,0" Padding="16,11">
+            <Grid>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,16,0">
+                <DockPanel>
+                  <TextBlock x:Name="SetupAmount" DockPanel.Dock="Right" FontSize="12" Foreground="#5738BF" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                  <TextBlock x:Name="SetupTitle" Foreground="#332567" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <ProgressBar x:Name="SetupProgress" Height="5" Margin="0,8,0,6" Maximum="100" BorderThickness="0" Background="#E0D9F9" Foreground="#7044E7"/>
+                <TextBlock x:Name="SetupDetail" Foreground="#584F78" FontSize="12" TextWrapping="Wrap"/>
+              </StackPanel>
+              <Button x:Name="SetupAction" Grid.Column="1" Background="White" BorderBrush="#DAD2F5" Foreground="#5434BE" MinWidth="78" VerticalAlignment="Center"/>
+            </Grid>
+          </Border>
+          <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="5,7,5,7" x:Name="Scroll">
             <StackPanel x:Name="Rows" Margin="15,0"/>
           </ScrollViewer>
-          <Grid x:Name="Empty" VerticalAlignment="Center" Margin="12,8,12,16" MaxHeight="235">
+          <Grid Grid.Row="1" x:Name="Empty" VerticalAlignment="Center" Margin="12,8,12,16" MaxHeight="235">
             <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
             <Image Source="{DynamicResource icons.empty}" MaxWidth="125" MaxHeight="125" Stretch="Uniform" Margin="0,0,0,20"/>
             <TextBlock Grid.Row="1" Text="{DynamicResource EmptyLabel}" FontWeight="SemiBold" FontSize="17" HorizontalAlignment="Center"/>

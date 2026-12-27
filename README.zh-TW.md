@@ -1,5 +1,5 @@
 <h1 align="center">
-  <img src="https://raw.githubusercontent.com/lilun63/ClipNest/v1.2.0/assets/icons/app.png" width="44" align="middle" alt="">
+  <img src="https://raw.githubusercontent.com/lilun63/ClipNest/v1.3.0/assets/icons/app.png" width="44" align="middle" alt="">
   拾影 ClipNest
 </h1>
 
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/lilun63/ClipNest/releases/download/v1.2.0/ClipNest-1.2.0-lite.zip"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89_Windows_x64_%E7%89%88-v1.2.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="下載拾影 ClipNest v1.2.0 Windows x64 版（ZIP）"></a>
+  <a href="https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BC%89_Windows_x64_%E7%89%88-v1.3.0-744CF5?style=for-the-badge&amp;labelColor=502DC0" alt="下載拾影 ClipNest v1.3.0 Windows x64 版（EXE）"></a>
 </p>
 
 <p align="center">
@@ -25,20 +25,15 @@
 
 ## 快速開始
 
-Windows 10 或 11（x64） · .NET Framework 4.8 以上 · [版本資訊](https://github.com/lilun63/ClipNest/releases/tag/v1.2.0)
+Windows 10 或 11（x64） · .NET Framework 4.8 以上 · [版本資訊](https://github.com/lilun63/ClipNest/releases/tag/v1.3.0)
 
-1. [下載 ZIP](https://github.com/lilun63/ClipNest/releases/download/v1.2.0/ClipNest-1.2.0-lite.zip) 並解壓縮。在有 `ClipNest.exe` 的資料夾內開啟 PowerShell。
-2. 首次使用時，執行下方指令下載並驗證必要元件（約 190 MB）。
+1. [下載 ClipNest.exe](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/ClipNest.exe)，按兩下開啟。右上角可將「English」切換成「繁體中文」。
+2. 貼上 YouTube 影片、Shorts 或其他支援網站的公開連結。
+3. 選「影片 MP4」或「影片 MKV」，按 **Enter**。預設使用最佳畫質，檔案存到 `Downloads\ClipNest`。
 
-   ```powershell
-   .\Get-Tools.ps1
-   ```
+**第一次開啟**會自動從 GitHub 下載並驗證約 190 MB 的元件。這時就能加入影片，準備好會自動開始下載。之後會沿用已驗證的元件，若網路中斷，按「重試」即可。
 
-3. 開啟 `ClipNest.exe`，在右上角把「English」切換成「繁體中文」。貼上公開的 YouTube 影片或 Shorts 連結，選「影片 MP4」或「影片 MKV」，按 **Enter** 開始下載。
-
-「畫質」可選「最佳畫質」或設定上限，例如 1080p。實際畫質取決於平台提供的版本。檔案預設存到 `Downloads\ClipNest`，可按「變更」另選資料夾。
-
-程式與安裝指令碼尚無數位簽章。[查看 ZIP 的 SHA-256 校驗值](https://github.com/lilun63/ClipNest/releases/download/v1.2.0/SHA256SUMS-public.txt)。
+程式尚無數位簽章，Windows 可能會顯示警告。[查看 SHA-256 校驗值](https://github.com/lilun63/ClipNest/releases/download/v1.3.0/SHA256SUMS-1.3.0.txt)
 
 ## 支援網站
 

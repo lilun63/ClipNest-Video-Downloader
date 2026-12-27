@@ -266,9 +266,10 @@ namespace ClipNest {
     }
     internal static class Engine {
 #if TEST
-        public static readonly string Tools = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\dist\ClipNest-1.2.0\tools"));
+        public static readonly string Tools = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"test-tools");
 #else
-        public static readonly string Tools = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"tools");
+        public static readonly string Tools = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "ClipNest","tools",ToolSetup.Version);
 #endif
         public static string Missing() {
             return new[]{"yt-dlp.exe","ffmpeg.exe","ffprobe.exe","deno.exe"}.FirstOrDefault(x=>!File.Exists(Path.Combine(Tools,x)));
@@ -317,7 +318,7 @@ namespace ClipNest {
         public static Outcome Run(Link link, Options opts, Action<ProgressInfo> update, CancellationToken token) {
             token.ThrowIfCancellationRequested();
             string missing=Missing();
-            if(missing!=null) throw new InvalidDataException("Missing tools. Run Get-Tools.ps1 to install them.");
+            if(missing!=null) throw new InvalidDataException("A component is missing. Restart ClipNest to repair it.");
             var expanded=link.Expand(token);
             return Execute(expanded.Url, opts, update, token);
         }

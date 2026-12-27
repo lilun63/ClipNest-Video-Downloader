@@ -88,14 +88,23 @@ DoneLabel	Done	完成
 -	Cannot save the file. Check folder permissions and disk space.	寫入失敗，請檢查資料夾權限和磁碟空間。
 -	Cannot start the download. Check the installed tools.	無法執行下載，請檢查下載元件。
 -	Closing ClipNest cancels unfinished downloads. Close anyway?	關閉後會取消尚未完成的任務。確定要關閉嗎？
--	Missing tools	缺少下載元件
+-	Checking components…	正在檢查元件…
+-	Preparing ClipNest	正在準備下載元件
+-	Verifying components…	正在驗證元件…
+-	Setup incomplete	元件尚未準備完成
+-	Setup paused. Retry to finish preparing ClipNest.	已暫停。按「重試」繼續準備元件。
+-	You can paste links now. Downloads will start automatically when setup finishes.	現在就可以貼上連結並按「開始下載」，元件準備好後會自動開始。
+-	Could not download components. Check your connection to GitHub and retry.	無法取得元件，請確認能連上 GitHub 後重試。
+-	Verification failed. No unverified files were used. Retry the download.	驗證失敗，已停止使用未通過驗證的檔案。請按「重試」重新下載。
+-	Could not save components. Check free space and folder permissions, then retry.	無法儲存元件，請確認磁碟空間和資料夾權限後重試。
+-	Another copy of ClipNest is setting up. Try again in a moment.	另一個拾影視窗正在準備元件，請稍後重試。
 -	Stopping downloads…	正在停止下載…
 -	Downloading	下載中
 -	{0} active	進行中 {0}
 -	{0} completed	已完成 {0}
 -	{0} waiting	等待 {0} 筆
 -	Could not open your browser.	無法開啟瀏覽器。
--	Could not start ClipNest. Extract all files before running the app.	無法啟動 ClipNest，請先解壓縮完整程式包。
+-	Could not start ClipNest.	無法啟動 ClipNest。
 -	Videos and Shorts	影片與 Shorts
 -	Videos, BV or av IDs and individual parts	影片頁、BV／av 編號與分 P
 -	Video posts and Reels	影片貼文與 Reels
@@ -116,7 +125,7 @@ DoneLabel	Done	完成
 -	Best available	最佳畫質
 -	Converting to MP3…	正在轉換 MP3…
 -	Processing media…	正在整理影音檔案…
--	Missing tools. Run Get-Tools.ps1 to install them.	缺少下載元件，請執行 Get-Tools.ps1。
+-	A component is missing. Restart ClipNest to repair it.	缺少必要元件，請重新啟動拾影以修復。
 -	Could not copy the audio track. Check that the video has audio.	無法直接複製音軌，請確認影片包含可用音訊。
 -	Processing SRT subtitles…	正在處理 SRT 字幕…
 -	Connection interrupted. Retrying…	連線中斷，正在重試…
