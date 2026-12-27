@@ -1,0 +1,31 @@
+name: Windows build and media tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Fetch and verify the toolchain
+        run: .\Get-Tools.ps1
+      - name: Compile the app and test local media
+        run: .\Build.ps1 -Media -Pack
+      - name: Check release hashes
+        run: |
+          foreach ($line in Get-Content .\dist\SHA256SUMS-1.2.0.txt) {
+            $hash, $file = $line -split '\s+', 2
+            if ((Get-FileHash -LiteralPath (Join-Path dist $file)).Hash -ne $hash) { throw "Hash mismatch in $file" }
+          }
