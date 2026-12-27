@@ -1,106 +1,34 @@
 # 拾影 ClipNest
 
-**Windows 10／11 x64 · 預設英文，支援繁體中文 · 1.2.0**
+Windows 影片下載器，支援 YouTube、Bilibili（B站）等八個網站。可下載影片、單獨擷取音訊或儲存字幕。
 
-貼上影片連結，選擇影片、MP3、原音訊或 SRT 字幕。可一次加入多筆任務，逐支下載、取消或重試。請遵守平台條款，僅處理自己擁有或已取得授權的內容。
-
-![拾影佇列操作畫面，使用示範資料](docs/zh-TW.png)
-
-[下載最新版本](https://github.com/lilun63/ClipNest/releases/latest) · [English](README.md)
+**[下載 Windows x64 版](https://github.com/lilun63/ClipNest/releases/latest/download/ClipNest-1.2.0-lite.zip)** · [English](README.md) · [版本資訊](https://github.com/lilun63/ClipNest/releases/latest)
 
 ## 開始使用
 
-首次開啟預設為英文。在右上角語言選單選擇「繁體中文」會立即切換介面並記住偏好，不會改變字幕語言。主畫面直接列出支援及測試中的網站。點「連結格式」可查看支援的網址，按 Esc 回到主畫面。右下角的 GitHub 按鈕可前往 [@lilun63](https://github.com/lilun63)。
+1. 解壓縮 ZIP，進入解壓後的資料夾，開啟 PowerShell。
+2. 首次使用時執行 `.\Get-Tools.ps1`，下載並驗證必要元件。
+3. 開啟 `ClipNest.exe`，在右上角將 English 切換成「繁體中文」。貼上連結、選擇格式，按 **Enter** 開始下載。
 
-GitHub Release 提供輕量版和原始碼。完整版可在本機自行建置。
+適用於 Windows 10／11 x64，需要 .NET Framework 4.8 以上版本。程式與安裝腳本尚未簽署數位簽章。
 
-- **完整版 `win-x64.zip`**。解壓縮後開啟資料夾內的 `ClipNest.exe`，保留旁邊的 `tools` 資料夾。
-- **輕量版 `lite.zip`**。解壓縮後在該資料夾開啟 PowerShell，執行 `.\Get-Tools.ps1`。腳本會從上游取得並核對所需的工具，完成後開啟 `ClipNest.exe`。下載快取位於 `%LOCALAPPDATA%\ClipNest\tool-cache`。
-- **原始碼 `source.zip`**。請依下方的重建說明編譯。
+![拾影下載佇列示範](docs/zh-TW.png)
 
-執行程式需要 .NET Framework 4.8 或更新版本。一般使用無需 Python、帳密、API 金鑰或系統管理員權限。程式尚未進行數位簽章。
+## 支援網站
 
-按「貼上」或 Ctrl+V。多筆網址可用空格或換行分隔，每批最多 30 支。選好下載類型、畫質或音質、字幕及儲存資料夾，按「開始下載」或在輸入欄按 Enter。Ctrl+L 可選取輸入欄，F1 顯示使用說明。
+**YouTube、Bilibili、Instagram、Facebook、X、Twitch、Dailymotion、Niconico**
 
-每筆任務保留加入時的設定。相同連結可分別排入影片和音訊。重試時會採用當下的設定並從頭開始。預設位置為 `%USERPROFILE%\Downloads\ClipNest`。按「顯示檔案」可定位成品。
+TikTok 和 Vimeo 仍在測試中，網站可能拒絕連線。點「連結格式」可查看網址範例。請僅下載自己擁有或已取得授權的公開影片。
 
-## 畫質與聲音
+## 選擇格式
 
-| 選項 | 儲存結果 |
+| 選項 | 儲存內容 |
 | --- | --- |
-| 影片 MP4 / MKV | 選取平台可提供的影音串流，必要時合併或更換封裝，不重新壓縮。預設最佳畫質，指定高度時會限制影片像素高度，直式影片也一樣。 |
-| 音訊 MP3 | 優先取得獨立音軌，必要時從含聲音的影片擷取。轉碼目標預設 192 kbps，可選 128／192／256／320 kbps。來源已是 MP3 時可能直接保留。 |
-| 原音訊 | 直接複製平台音軌。AAC／ALAC 通常存成 M4A，其他編碼依情況存成 Opus、OGG、FLAC、MP3 或 MKA。若複製失敗會回報，不自動改用有損編碼。 |
-| 僅字幕 SRT | 只取字幕，不儲存影音。每種符合的語言各存成一個 SRT 檔。 |
+| MP4 或 MKV | 平台提供的影片，不重新編碼 |
+| MP3 | 128 至 320 kbps 的有損壓縮音訊 |
+| 原音訊 | 直接複製平台音軌，不重新編碼 |
+| 僅字幕 SRT | 平台提供的指定語言字幕，不下載影音 |
 
-平台提供的播放版本通常已被壓縮，無法保證取得上傳者的原始檔案。原音訊能保留選定音軌已有的品質。轉成 MP3 會有編碼損失，提高位元率無法還原先前遺失的資訊。播放器也需要支援來源編碼，例如 AV1、HEVC 或 Opus。詳見 [FFmpeg 串流複製說明](https://ffmpeg.org/ffmpeg.html#Streamcopy)。
+一次最多貼上 30 個連結。要連同影音儲存字幕，在「字幕」選擇語言即可。檔案預設存到 `Downloads\ClipNest`，可按「變更」指定位置。
 
-[查看 MP3 設定畫面](docs/mp3.png) · [查看僅字幕設定畫面](docs/subtitles.png)
-
-## 取得字幕
-
-- 隨影音下載時，將「字幕」從「關閉」改為想要的語言。只需要字幕時，將「下載」改為「僅字幕 SRT」。
-- 可選中文、繁體中文、簡體中文、英文、日文、韓文或所有語言。選「中文」涵蓋繁簡及未細分地區的中文軌。若指定繁體找不到，請試「中文」。
-- 「含自動字幕」會要求平台已提供的自動辨識字幕。程式不會自行轉錄、翻譯、辨識畫面上的硬字幕或擷取彈幕。SRT 會保留文字和時間碼，原有字型及特效可能無法保留。
-- 影音和字幕會存到同一個資料夾，例如 `影片 [ID].mp4` 與 `影片 [ID].zh-Hant.srt`。若字幕端點失敗，成功取得的影音仍然保留，佇列會顯示提醒。
-
-## 平台與實測
-
-2026-12-27 以公開樣本確認平台能否回傳格式資訊。實際存取仍依影片、地區與平台驗證要求而定。這些連線測試沒有下載完整影音。
-
-| 平台 | 支援的單支影片連結 | 樣本解析 |
-| --- | --- | --- |
-| Bilibili | 影片頁、BV／av、b23.tv、分 P 參數 | 通過 |
-| YouTube | watch、youtu.be、Shorts、embed、已結束的 live | 通過 |
-| Instagram | 影片貼文、Reels | 通過 |
-| Facebook | watch、影片頁、Reels、fb.watch | 通過 |
-| X / Twitter | 含影片的 status 貼文 | 通過 |
-| Dailymotion | 影片頁、dai.ly | 通過 |
-| Twitch | 已發布的錄播和剪輯 | 通過 |
-| Niconico | watch、nico.ms | 通過 |
-| TikTok | 影片頁、vm、vt、分享短網址 | 實驗性，測試網路被平台拒絕 |
-| Vimeo | 數字影片網址及播放器連結 | 實驗性，樣本要求登入或拒絕存取 |
-
-處理單支公開影片，忽略播放清單。Bilibili 未指定分 P 時取第 1 集。多項貼文僅處理引擎選出的單項。短連結須導向同平台支援的網址。不支援直播中內容、私人、需會員權限或 DRM 的內容。無法解析短網址時可以改貼瀏覽器網址列中的完整影片頁。
-
-## 資料與隱私
-
-- 不讀取瀏覽器 Cookie。連結與佇列只留在這次視窗。關閉時會詢問是否取消未完成工作。「清除紀錄」只移除已結束的項目，保留成品。
-- 介面語言、資料夾、格式、畫質、位元率和字幕偏好在正常關閉後寫入 `%LOCALAPPDATA%\ClipNest\settings-v1.2.json`。首次啟動會讀取舊版設定，兩版後續各自保存。
-- 每筆任務有專屬暫存資料夾，正常完成或取消後清理。目的地須預留影音與中間檔的空間。同名成品會自動編號。
-
-## 從原始碼重建
-
-在 Windows x64 下把原始碼包解壓縮，在該目錄開啟 PowerShell。需要 Windows 內建的 .NET Framework 4.8 C# 編譯器、PowerShell 5.1 或 7、curl.exe。只有 `-Media` 整合測試會用到 Python 3.10 以上的標準函式庫。
-
-```powershell
-.\Get-Tools.ps1
-.\Build.ps1 -Check
-.\Build.ps1 -Media -Pack
-```
-
-- `Get-Tools.ps1` 從上游專案下載固定版本，先驗證執行檔或壓縮檔的 SHA-256，再放進 `dist\ClipNest-1.2.0\tools`。也會取得授權檔。下載快取放在 `build\cache`。第一次執行需連線。
-- `Build.ps1` 編譯圖示與桌面程式。執行檔在 `dist\ClipNest-1.2.0\ClipNest.exe`。只改程式碼時可直接重跑，不必再下載元件。
-- `-Check` 進行網址、參數、設定、檔案衝突、佇列和介面測試。檢視 `build\checks\preview.png`、`queue.png`、`invalid.png` 可核對介面。預覽佇列使用測試資料。
-- `-Media` 另外產生 3 秒測試圖、粉紅噪音音軌與中英測試字幕，只在 127.0.0.1 提供本機測試檔，驗證下載、合併、取消清理、成品時長和影音軌。測試亦比對 MP4、MKV、原音訊的編碼封包，檢查 MP3 的位元率，以及 SRT 的文字與時間碼。
-- `-Online` 可選。用兩個公開影片頁執行 yt-dlp 模擬解析，檢查單支結果和畫質上限，不儲存影音。影片下架時應在 `tests\Checks.cs` 更新樣本。
-- 若需測試 Windows 原生視窗，先以 `-Check` 編譯，再執行 `.\build\Checks.exe .\build\checks window`，會短暫建立透明測試視窗並關閉。
-- `-Pack` 在 `dist` 產生完整版、輕量版、原始碼包及 ZIP 校驗碼。發行時使用乾淨的建置目錄，避免帶入其他檔案。
-
-## 維護
-
-| 檔案 | 內容 |
-| --- | --- |
-| `src\Core.cs` | 連結解析、偏好、下載參數、外部程序管理、進度和檔案輸出 |
-| `src\Program.cs`、`src\QueueRow.cs` | 視窗事件、佇列、重試及狀態 |
-| `src\Window.xaml`、`src\Mark.xaml`、`build-icon.cs` | 可編輯介面、向量插畫及圖示原稿 |
-| `src\FolderPicker.cs`、`src\app.manifest` | 系統資料夾選擇器與應用程式資訊 |
-| `tests` | 核心、WPF、平台解析和本機媒體測試 |
-| `Get-Tools.ps1`、`Build.ps1` | 固定元件版本、編譯、測試和打包 |
-| `THIRD-PARTY.md`、`CHANGELOG.md` | 上游來源與版本紀錄 |
-
-更新元件時，從官方發行頁確認版本和 SHA-256，修改 `Get-Tools.ps1` 中的來源、檔名、雜湊及必要的壓縮檔路徑。重新取得元件，執行 `-Check`、`-Media` 和 `-Online`，確認後才替換舊版。保留上一個可用的完整 ZIP 便於回復。更新程式版本時同步修改組件版本、說明視窗、manifest、建置檔名和變更紀錄。
-
-日後如需簽署，請使用自己保管的程式碼簽章憑證，將簽署與可信時間戳記步驟放在編譯後、打包前。私鑰保留在受保護的憑證存放區或硬體金鑰，另外保存續期及復原資料。請勿把私鑰、PFX、密碼或登入資料放進專案或壓縮檔。
-
-[版本紀錄](CHANGELOG.md) · [上游元件及授權資訊](THIRD-PARTY.md)
+[建置與測試](RELEASING.md) · [圖示來源與元件](THIRD-PARTY.md) · [@lilun63](https://github.com/lilun63)

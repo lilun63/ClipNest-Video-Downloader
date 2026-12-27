@@ -37,7 +37,7 @@ namespace ClipNest {
         public readonly Entry Item;
         public readonly Grid Root = new Grid {Margin=new Thickness(0,0,0,1)};
         public readonly Button ActionButton=new Button{MinWidth=70,Margin=new Thickness(16,0,8,0),Padding=new Thickness(11,7,11,7), VerticalAlignment=VerticalAlignment.Center};
-        public readonly Button Remove=new Button{Content="\uE711",FontFamily=new FontFamily("Segoe MDL2 Assets"),FontSize=12,Padding=new Thickness(8),VerticalAlignment=VerticalAlignment.Center};
+        public readonly Button Remove=new Button{Padding=new Thickness(8),VerticalAlignment=VerticalAlignment.Center};
         readonly TextBlock title=new TextBlock { FontWeight=FontWeights.SemiBold,FontSize=15 };
         readonly TextBlock detail=new TextBlock{FontSize=12,Margin=new Thickness(0,4,0,3)};
         readonly TextBlock status=new TextBlock{FontSize=12};
@@ -49,6 +49,7 @@ namespace ClipNest {
         }
         public QueueRow(Window win, Entry item) {
             Item=item;
+            Remove.Content=Icons.Get(win,"ui-x",15);
             for (int i=0;i<4;i++) Root.ColumnDefinitions.Add(new ColumnDefinition{Width=i==1? new GridLength(1,GridUnitType.Star):GridLength.Auto});
             var site=Site.Find(item.Source.Platform);
             var badge=new Border{Width=48, Height=48, Margin=new Thickness(0,0,16,0),CornerRadius=new CornerRadius(13),

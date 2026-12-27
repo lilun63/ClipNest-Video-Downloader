@@ -1,4 +1,19 @@
-# 外部元件
+# Icons and external tools · 圖示與外部元件
+
+The source archive includes the upstream SVG artwork and PNG renditions. [The icon manifest](assets/sources.json) lists each icon, package version and source URL. No remote image requests are needed at runtime.
+
+| Icons | Source and notices |
+| --- | --- |
+| Instagram | [Instagram logo 2022, Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg), credited to Instagram |
+| YouTube, Facebook, X, TikTok, Vimeo, GitHub | [SVG Logos](https://github.com/gilbarbara/logos) via Iconify 1.2.21 · [CC0](assets/licenses/SVGLogos.txt) |
+| Bilibili, Twitch, Dailymotion, Niconico | [Simple Icons](https://github.com/simple-icons/simple-icons) via Iconify 1.2.107 · [CC0](assets/licenses/SimpleIcons.md) |
+| App and window icon | Microsoft [Fluent System Icons](https://github.com/microsoft/fluentui-system-icons), video-48, Iconify 1.2.21 · [MIT](assets/licenses/FluentUI.txt) |
+| Empty queue | Microsoft [Fluent Emoji](https://github.com/microsoft/fluentui-emoji), clapper-board, Iconify 1.2.7 · [MIT](assets/licenses/FluentEmoji.txt) |
+| Controls | [Lucide](https://lucide.dev/) via Iconify 1.2.169 · [ISC and MIT](assets/licenses/Lucide.txt) |
+
+Monochrome SVGs use the app or brand color. The geometry is from the sources above. Brand names and marks belong to their respective owners. ClipNest is independent of the platforms listed here.
+
+## 外部元件
 
 完整版使用以下獨立的 Windows x64 執行檔。它們透過命令列執行，未修改其內容。輕量版與原始碼包不包含這些執行檔，使用者可執行 Get-Tools.ps1 從上游取得工具。腳本會核對每個執行檔或壓縮檔的 SHA-256，授權文件位於安裝後的 licenses 目錄。
 

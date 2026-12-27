@@ -5,22 +5,22 @@ using System.Windows.Media;
 
 namespace ClipNest {
     internal sealed class Site {
-        public readonly string Name,Description,Domains,Color,Symbol;
+        public readonly string Name,Description,Domains;
         public readonly bool Experimental;
-        public Site(string name,string description,string domains,string color,string symbol,bool test=false) {
-            Name=name;Description=description;Domains=domains;Color=color;Symbol=symbol;Experimental=test;
+        public Site(string name,string description,string domains,bool test=false) {
+            Name=name;Description=description;Domains=domains;Experimental=test;
         }
         public static readonly Site[] All={
-            new Site("YouTube","Videos and Shorts","youtube.com/watch · /shorts · youtu.be","#FF2038","▶"),
-            new Site("Bilibili","Videos, BV or av IDs and individual parts","bilibili.com/video · b23.tv · ?p=2","#F06899","B"),
-            new Site("Instagram","Video posts and Reels","instagram.com/reel · /p · /tv","#D14381","◎"),
-            new Site("Facebook","Videos and Reels","facebook.com/watch · /reel · fb.watch","#2476ED","f"),
-            new Site("X","Posts with video","x.com · twitter.com · /status","#222230","X"),
-            new Site("Twitch","Past broadcasts and clips","twitch.tv/videos · clips.twitch.tv","#8342DF","T"),
-            new Site("Dailymotion","Videos","dailymotion.com/video · dai.ly","#305CF0","d"),
-            new Site("Niconico","Videos","nicovideo.jp/watch · nico.ms","#454659","n"),
-            new Site("TikTok","Videos and short links","tiktok.com/@…/video · vm.tiktok.com · vt.tiktok.com","#232332","♪",true),
-            new Site("Vimeo","Videos and player URLs","vimeo.com · player.vimeo.com","#158FBF","v",true)
+            new Site("YouTube","Videos and Shorts","youtube.com/watch · /shorts · youtu.be"),
+            new Site("Bilibili","Videos, BV or av IDs and individual parts","bilibili.com/video · b23.tv · ?p=2"),
+            new Site("Instagram","Video posts and Reels","instagram.com/reel · /p · /tv"),
+            new Site("Facebook","Videos and Reels","facebook.com/watch · /reel · fb.watch"),
+            new Site("X","Posts with video","x.com · twitter.com · /status"),
+            new Site("Twitch","Past broadcasts and clips","twitch.tv/videos · clips.twitch.tv"),
+            new Site("Dailymotion","Videos","dailymotion.com/video · dai.ly"),
+            new Site("Niconico","Videos","nicovideo.jp/watch · nico.ms"),
+            new Site("TikTok","Videos and short links","tiktok.com/@…/video · vm.tiktok.com · vt.tiktok.com",true),
+            new Site("Vimeo","Videos and player URLs","vimeo.com · player.vimeo.com",true)
         };
         public static Site Find(string name){return Array.Find(All,s=>s.Name==name);}
         public static SolidColorBrush Ink(string color) {
@@ -28,22 +28,9 @@ namespace ClipNest {
             b.Freeze();return b;
         }
         public FrameworkElement Icon(Window win,double size) {
-            if(Name=="Bilibili"||Name=="YouTube")
-                return new Viewbox{Width=size*1.17,Height=size,Child=new ContentControl{ContentTemplate=(DataTemplate)win.FindResource(Name=="YouTube"?"YT":"Bili")}};
-            var border=new Border{Width=18,Height=18,Background=Ink(Color),CornerRadius=new CornerRadius(Name=="Facebook"?9:5)};
-            if(Name=="Instagram") {
-                border.Background=new LinearGradientBrush(Colors.DarkOrange,Colors.MediumVioletRed,45);
-                var grid=new Grid();
-                grid.Children.Add(new Border{Margin=new Thickness(3),BorderBrush=Brushes.White,BorderThickness=new Thickness(1.4),CornerRadius=new CornerRadius(4)});
-                grid.Children.Add(new System.Windows.Shapes.Ellipse{Height=6,Width=6,Stroke=Brushes.White,StrokeThickness=1.3});
-                grid.Children.Add(new System.Windows.Shapes.Ellipse{Height=1.8,Width=1.8,Fill=Brushes.White,Margin=new Thickness(7,0,0,7)});
-                border.Child=grid;
-            } else {
-                border.Child=new TextBlock{Text=Symbol,Foreground=Brushes.White,HorizontalAlignment=HorizontalAlignment.Center,
-                    VerticalAlignment=VerticalAlignment.Center,FontSize=Name=="Facebook"?16:13,FontWeight=FontWeights.Bold,
-                    FontStyle=Name=="Vimeo"?FontStyles.Italic:FontStyles.Normal};
-            }
-            return new Viewbox{Width=size,Height=size,Child=border};
+            var icon=Icons.Get(win,Name.ToLowerInvariant(),size);
+            if(Name=="YouTube")icon.Width=size*1.18;
+            return icon;
         }
         public FrameworkElement Label(Window win) {
             var chip=new StackPanel{Orientation=Orientation.Horizontal,Margin=new Thickness(0,2,15,2),ToolTip=L.T(Description)+"\n"+Domains};

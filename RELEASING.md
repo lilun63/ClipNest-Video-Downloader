@@ -1,4 +1,20 @@
-# GitHub 發布與維護
+# Build, test and release
+
+On Windows x64, use .NET Framework 4.8, PowerShell 5.1 or 7 and curl.exe. Python 3.10 or later is only needed for the local media test.
+
+```powershell
+.\Get-Tools.ps1
+.\Build.ps1 -Check
+.\Build.ps1 -Media -Pack
+```
+
+The optional `-Online` switch checks public Bilibili and YouTube metadata. The media test serves synthetic files on loopback and checks encoded packets, MP3 bitrate, SRT timing and cancellation. Inspect the rendered screens under `build/checks` before refreshing `docs`. Run `-Pack` last to package the final build and calculate checksums.
+
+Edit `src/Window.xaml` for layout, `src/Strings.tsv` for translations and `src/Sites.cs` for site descriptions. The PNG files in `assets/icons` are embedded during compilation. The corresponding SVG files and `assets/sources.json` identify the upstream artwork. To refresh an icon, obtain the same asset at the listed version, keep the SVG and PNG names in sync and retain its license. Use resvg 2.6.2 to export PNGs. The app icon is 512 px wide, the empty state is 384 px, Instagram is 144 px, other brands are 96 px and controls are 72 px.
+
+Publish the lightweight archive, source archive and `SHA256SUMS-public.txt` under the same tag as the source commit. Do not commit account credentials or signing keys. Keep signing keys in a protected certificate store and retain recovery and renewal information separately.
+
+## GitHub 發布與維護
 
 ## 準備儲存庫
 
@@ -6,7 +22,7 @@
 
 - `src`、`tests`、`docs`、`.github/workflows/windows.yml`
 - `Build.ps1`、`Get-Tools.ps1`、`build-icon.cs`
-- `.gitattributes`、`.gitignore`、README、CHANGELOG、THIRD-PARTY 和這份說明
+- `.gitattributes`、`.gitignore`、assets、兩份 README、CHANGELOG、THIRD-PARTY 和這份說明
 
 `build` 和 `dist` 為本機建置產物。上傳前用 `git status --short --ignored` 及 `git diff --cached --stat` 確認檔案範圍。請勿上傳個人設定、Cookie、下載內容或任何金鑰。
 

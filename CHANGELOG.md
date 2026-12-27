@@ -4,6 +4,7 @@
 
 - ClipNest starts in English. Switch to Traditional Chinese without changing subtitle settings or interrupting the queue.
 - Rounded window corners, an always-visible list of supported and experimental sites, and a guide to accepted URLs.
+- Bundled sourced icons with per-asset references and license notices.
 - Added the author's GitHub profile in the footer and English and Traditional Chinese documentation.
 - 預設英文，可即時切換繁體中文並記住選擇，保留字幕設定與工作佇列。
 - 新增圓角外框、常駐網站清單、連結格式指南及右下角 GitHub 個人頁連結。

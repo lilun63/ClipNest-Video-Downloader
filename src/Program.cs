@@ -73,7 +73,7 @@ namespace ClipNest {
             options=preview?new Options():Options.Read(source);
             if(preview||!File.Exists(source))options.Language=3;
             Window=(Window)Load("Window.xaml");
-            Get<ContentControl>("Mark").Content=Load("Mark.xaml");
+            Icons.Load(Window);
             WindowChrome.SetWindowChrome(Window,new WindowChrome {
                 CaptionHeight=57,ResizeBorderThickness=new Thickness(6),GlassFrameThickness=new Thickness(0),
                 CornerRadius=new CornerRadius(WindowRadius),UseAeroCaptionButtons=false
@@ -171,7 +171,7 @@ namespace ClipNest {
         static string SingleLine(string s){return s.Replace('\n',' ').Replace('\r',' ').Replace('\t',' ').Trim();}
         void UpdateChrome() {
             bool max=Window.WindowState==WindowState.Maximized;
-            Btn("Max").Content=max?"\uE923":"\uE922";
+            Btn("Max").Content=Icons.Get(Window,max?"ui-copy":"ui-square",15);
             Btn("Max").ToolTip=L.T(max?"Restore":"Maximize");
             var frame=Get<Border>("Frame");
             frame.Padding=max?SystemParameters.WindowResizeBorderThickness:new Thickness(0);
@@ -281,7 +281,7 @@ namespace ClipNest {
             string missing=Engine.Missing();
             Label("Status").Text=L.T(missing!=null?"Missing tools":closing?"Stopping downloads…":active==0?"Ready":"Downloading")+
                 (active>1&&!closing?"   ·   "+String.Format(L.T("{0} waiting"),active-1):"");
-            Get<System.Windows.Shapes.Ellipse>("Dot").Fill=new SolidColorBrush(missing!=null?Color.FromRgb(227,93,105):active==0?Color.FromRgb(42,187,144):Color.FromRgb(112,77,223));
+            Get<Border>("Dot").Background=new SolidColorBrush(missing!=null?Color.FromRgb(227,93,105):active==0?Color.FromRgb(42,187,144):Color.FromRgb(112,77,223));
         }
         void Submit() {
             if(closing)return;

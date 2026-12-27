@@ -1,0 +1,152 @@
+{
+  "instagram": [
+    "Wikimedia Commons",
+    "Instagram logo 2022.svg",
+    "https://commons.wikimedia.org/wiki/File:Instagram_logo_2022.svg"
+  ],
+  "youtube": [
+    "@iconify-json/logos@1.2.21",
+    "youtube-icon",
+    "https://icon-sets.iconify.design/logos/youtube-icon/"
+  ],
+  "facebook": [
+    "@iconify-json/logos@1.2.21",
+    "facebook",
+    "https://icon-sets.iconify.design/logos/facebook/"
+  ],
+  "x": [
+    "@iconify-json/logos@1.2.21",
+    "x",
+    "https://icon-sets.iconify.design/logos/x/"
+  ],
+  "vimeo": [
+    "@iconify-json/logos@1.2.21",
+    "vimeo-icon",
+    "https://icon-sets.iconify.design/logos/vimeo-icon/"
+  ],
+  "tiktok": [
+    "@iconify-json/logos@1.2.21",
+    "tiktok-icon",
+    "https://icon-sets.iconify.design/logos/tiktok-icon/"
+  ],
+  "github": [
+    "@iconify-json/logos@1.2.21",
+    "github-icon",
+    "https://icon-sets.iconify.design/logos/github-icon/"
+  ],
+  "twitch": [
+    "@iconify-json/simple-icons@1.2.107",
+    "twitch",
+    "https://icon-sets.iconify.design/simple-icons/twitch/"
+  ],
+  "bilibili": [
+    "@iconify-json/simple-icons@1.2.107",
+    "bilibili",
+    "https://icon-sets.iconify.design/simple-icons/bilibili/"
+  ],
+  "dailymotion": [
+    "@iconify-json/simple-icons@1.2.107",
+    "dailymotion",
+    "https://icon-sets.iconify.design/simple-icons/dailymotion/"
+  ],
+  "niconico": [
+    "@iconify-json/simple-icons@1.2.107",
+    "niconico",
+    "https://icon-sets.iconify.design/simple-icons/niconico/"
+  ],
+  "ui-globe": [
+    "@iconify-json/lucide@1.2.169",
+    "globe",
+    "https://icon-sets.iconify.design/lucide/globe/"
+  ],
+  "ui-circle-question-mark": [
+    "@iconify-json/lucide@1.2.169",
+    "circle-question-mark",
+    "https://icon-sets.iconify.design/lucide/circle-question-mark/"
+  ],
+  "ui-minus": [
+    "@iconify-json/lucide@1.2.169",
+    "minus",
+    "https://icon-sets.iconify.design/lucide/minus/"
+  ],
+  "ui-square": [
+    "@iconify-json/lucide@1.2.169",
+    "square",
+    "https://icon-sets.iconify.design/lucide/square/"
+  ],
+  "ui-copy": [
+    "@iconify-json/lucide@1.2.169",
+    "copy",
+    "https://icon-sets.iconify.design/lucide/copy/"
+  ],
+  "ui-x": [
+    "@iconify-json/lucide@1.2.169",
+    "x",
+    "https://icon-sets.iconify.design/lucide/x/"
+  ],
+  "ui-info": [
+    "@iconify-json/lucide@1.2.169",
+    "info",
+    "https://icon-sets.iconify.design/lucide/info/"
+  ],
+  "ui-link": [
+    "@iconify-json/lucide@1.2.169",
+    "link",
+    "https://icon-sets.iconify.design/lucide/link/"
+  ],
+  "ui-clipboard": [
+    "@iconify-json/lucide@1.2.169",
+    "clipboard",
+    "https://icon-sets.iconify.design/lucide/clipboard/"
+  ],
+  "ui-download": [
+    "@iconify-json/lucide@1.2.169",
+    "download",
+    "https://icon-sets.iconify.design/lucide/download/"
+  ],
+  "ui-folder": [
+    "@iconify-json/lucide@1.2.169",
+    "folder",
+    "https://icon-sets.iconify.design/lucide/folder/"
+  ],
+  "ui-trash": [
+    "@iconify-json/lucide@1.2.169",
+    "trash",
+    "https://icon-sets.iconify.design/lucide/trash/"
+  ],
+  "ui-folder-open": [
+    "@iconify-json/lucide@1.2.169",
+    "folder-open",
+    "https://icon-sets.iconify.design/lucide/folder-open/"
+  ],
+  "ui-arrow-up-right": [
+    "@iconify-json/lucide@1.2.169",
+    "arrow-up-right",
+    "https://icon-sets.iconify.design/lucide/arrow-up-right/"
+  ],
+  "ui-chevron-down": [
+    "@iconify-json/lucide@1.2.169",
+    "chevron-down",
+    "https://icon-sets.iconify.design/lucide/chevron-down/"
+  ],
+  "ui-circle": [
+    "@iconify-json/lucide@1.2.169",
+    "circle",
+    "https://icon-sets.iconify.design/lucide/circle/"
+  ],
+  "ui-square-check": [
+    "@iconify-json/lucide@1.2.169",
+    "square-check",
+    "https://icon-sets.iconify.design/lucide/square-check/"
+  ],
+  "app": [
+    "@iconify-json/fluent-color@1.2.21",
+    "video-48",
+    "https://icon-sets.iconify.design/fluent-color/video-48/"
+  ],
+  "empty": [
+    "@iconify-json/fluent-emoji@1.2.7",
+    "clapper-board",
+    "https://icon-sets.iconify.design/fluent-emoji/clapper-board/"
+  ]
+}

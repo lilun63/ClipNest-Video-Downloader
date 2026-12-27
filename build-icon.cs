@@ -2,7 +2,7 @@ using System;
 using System.IO;
 using System.Reflection;
 using System.Windows;
-using System.Windows.Markup;
+using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 class IconWriter {
@@ -13,9 +13,10 @@ class IconWriter {
             output.Write((ushort)0); output.Write((ushort)1); output.Write((ushort)sizes.Length);
             int offset=6+16*sizes.Length;
             foreach(var size in sizes) {
-                FrameworkElement element;
-                using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("Mark.xaml"))
-                    element=(FrameworkElement)XamlReader.Load(stream);
+                Image element;
+                using(var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream("icons.app"))
+                    element=new Image {Source=BitmapFrame.Create(stream,BitmapCreateOptions.None,BitmapCacheOption.OnLoad)};
+                RenderOptions.SetBitmapScalingMode(element,BitmapScalingMode.HighQuality);
                 element.Measure(new Size(size,size));
                 element.Arrange(new Rect(0,0,size,size));
                 element.UpdateLayout();
